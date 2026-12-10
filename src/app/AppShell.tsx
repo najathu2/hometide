@@ -69,11 +69,7 @@ export function AppShell({ children, banner }: { children: ReactNode; banner?: R
       </aside>
 
       <div className="relative z-10 min-w-0 flex-1">
-        <div className="no-print flex items-center justify-between border-b border-line px-5 pb-3 pt-[max(0.9rem,env(safe-area-inset-top))] lg:hidden">
-          <Logo size={28} />
-          <SyncBadge />
-        </div>
-        <main id="main" className="mx-auto w-full max-w-5xl px-4 pb-32 pt-6 sm:px-8 lg:pb-16 lg:pt-12">
+        <main id="main" className="mx-auto w-full max-w-5xl px-4 pb-32 pt-[max(1.5rem,calc(env(safe-area-inset-top)+0.75rem))] sm:px-8 lg:pb-16 lg:pt-12">
           {banner}
           {children}
         </main>
