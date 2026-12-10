@@ -146,15 +146,15 @@ function Sharing() {
 }
 
 function Appearance() {
-  const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>(() => (store.get('hometide-theme') as 'light' | 'dark') || 'auto');
+  const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>(() => (store.get('hometide-theme') as 'auto' | 'dark') || 'light');
   useEffect(() => {
-    if (theme === 'auto') store.remove('hometide-theme'); else store.set('hometide-theme', theme);
+    if (theme === 'light') store.remove('hometide-theme'); else store.set('hometide-theme', theme);
     const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.classList.toggle('dark', dark);
   }, [theme]);
   return (
     <Section title="Appearance">
-      <Segmented label="Theme" value={theme} onChange={setTheme} options={[{ value: 'auto', label: 'Auto' }, { value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }]} />
+      <Segmented label="Theme" value={theme} onChange={setTheme} options={[{ value: 'light', label: 'Light' }, { value: 'dark', label: 'Dark' }, { value: 'auto', label: 'Match phone' }]} />
     </Section>
   );
 }
