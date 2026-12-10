@@ -1,6 +1,6 @@
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
-import { Copy, Download, LogOut, RefreshCw, Share2, UserMinus } from 'lucide-react';
+import { Copy, LogOut, RefreshCw, Share2, UserMinus } from 'lucide-react';
 import { useDb, useDbCtx } from '@/app/DbProvider';
 import { useSettings } from '@/hooks/useData';
 import { Field, PageHeader, Segmented } from '@/components/ui/Controls';
@@ -10,9 +10,8 @@ import { supabase } from '@/lib/supabase';
 import { toast } from '@/app/toastStore';
 import { store } from '@/lib/storage';
 import { SLOT_LABEL } from '@/components/ui/Home';
-import { ALL_SLOTS, SYNCED_TABLES, type MealSlot } from '@/db/types';
+import { ALL_SLOTS, type MealSlot } from '@/db/types';
 import { splitNames } from '@/features/overview/Onboarding';
-import { download, todayStr } from '@/lib/format';
 
 function Section({ title, children, desc }: { title: string; desc?: ReactNode; children: ReactNode }) {
   return (
@@ -55,20 +54,6 @@ function HomeDetails() {
         )}</Field>
         <button type="submit" className="btn-primary" disabled={!dirty || !next.slots.length}>Save</button>
       </form>
-    </Section>
-  );
-}
-
-function Backup() {
-  const db = useDb();
-  async function save() {
-    const data: Record<string, unknown[]> = {};
-    for (const t of SYNCED_TABLES) data[t] = await db.table(t).toArray();
-    download(`hometide-backup-${todayStr()}.json`, JSON.stringify({ app: 'hometide', version: 1, exportedAt: new Date().toISOString(), data }, null, 1), 'application/json');
-  }
-  return (
-    <Section title="Backup" desc="Download everything (recipes, meal plans, lists and chores) as a file you keep.">
-      <button type="button" className="btn-soft" onClick={() => void save()}><Download size={16} aria-hidden /> Download backup</button>
     </Section>
   );
 }
@@ -168,7 +153,6 @@ export function SettingsPage() {
       <div className="space-y-5">
         <Sharing />
         <HomeDetails />
-        <Backup />
         <Appearance />
         {account && (
           <Section title="Account">
