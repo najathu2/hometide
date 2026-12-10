@@ -7,7 +7,7 @@ import { useWeek } from '@/hooks/useWeek';
 import { Bar, Empty, Field, PageHeader, SheetFooter } from '@/components/ui/Controls';
 import { Sheet } from '@/components/ui/Sheet';
 import { CheckButton, WeekNav } from '@/components/ui/Home';
-import { AISLES, buildGroceries, guessAisle, quickItem } from '@/lib/grocery';
+import { AISLES, AISLE_EMOJI, buildGroceries, guessAisle, quickItem } from '@/lib/grocery';
 import { uid } from '@/db/schema';
 import { weekLabel } from '@/lib/format';
 import { toast } from '@/app/toastStore';
@@ -70,7 +70,7 @@ export function GroceriesPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Groceries" title="Grocery list">
+      <PageHeader eyebrow="🧺 Groceries" title="Grocery list" tone="text-grocery">
         <WeekNav />
       </PageHeader>
       <p className="mb-4 hidden text-sm print:block">Week of {weekLabel(start)}</p>
@@ -110,7 +110,7 @@ export function GroceriesPage() {
           <div className="columns-1 gap-4 lg:columns-2">
             {aisles.map((a) => (
               <section key={a} className="card mb-4 break-inside-avoid p-4 sm:p-5">
-                <h2 className="mb-1 flex items-baseline justify-between text-xl">{a}<span className="font-sans text-xs font-normal text-muted">{shown.filter((r) => r.aisle === a && !r.checked).length || ''}</span></h2>
+                <h2 className="mb-1 flex items-center justify-between text-xl"><span className="flex items-center gap-2"><span className="grid h-8 w-8 place-items-center rounded-full bg-grocery-soft text-base" aria-hidden>{AISLE_EMOJI[a] ?? '🛒'}</span>{a}</span><span className="font-sans text-xs font-normal text-muted">{shown.filter((r) => r.aisle === a && !r.checked).length || ''}</span></h2>
                 <ul className="divide-y divide-line">
                   {shown.filter((r) => r.aisle === a).sort((x, y) => Number(x.checked) - Number(y.checked) || x.name.localeCompare(y.name)).map((r) => (
                     <li key={r.id} className="flex items-center gap-3 py-2">

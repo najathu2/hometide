@@ -1,5 +1,8 @@
 import type { PlannedMeal, Recipe } from '@/db/types';
 
+export const AISLE_EMOJI: Record<string, string> = {
+  'Fruit & veg': '🥕', 'Meat & fish': '🍗', 'Dairy & eggs': '🧀', Bakery: '🍞', Pantry: '🥫', 'Spices & oils': '🧂', Frozen: '🧊', Drinks: '🥤', Household: '🧻', Other: '🛒',
+};
 export const AISLES = ['Fruit & veg', 'Meat & fish', 'Dairy & eggs', 'Bakery', 'Pantry', 'Spices & oils', 'Frozen', 'Drinks', 'Household', 'Other'] as const;
 
 /** Words that point to an aisle. The first aisle with a match wins, so more specific words come first. */

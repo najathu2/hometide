@@ -6,14 +6,14 @@ import { Logo } from './Logo';
 import { useSync } from '@/sync/SyncProvider';
 import { useSettings } from '@/hooks/useData';
 
-export interface PageDef { key: string; path: string; title: string; short: string; icon: typeof Sun; phone: boolean; also?: string }
+export interface PageDef { key: string; path: string; title: string; short: string; icon: typeof Sun; phone: boolean; also?: string; tone: string }
 export const PAGES: PageDef[] = [
-  { key: 'today', path: '', title: 'Today', short: 'Today', icon: Sun, phone: true },
-  { key: 'meals', path: 'meals', title: 'Meal plan', short: 'Meals', icon: UtensilsCrossed, phone: true, also: 'recipes' },
-  { key: 'recipes', path: 'recipes', title: 'Recipes', short: 'Recipes', icon: BookOpen, phone: false },
-  { key: 'groceries', path: 'groceries', title: 'Grocery list', short: 'Groceries', icon: ShoppingBasket, phone: true },
-  { key: 'cleaning', path: 'cleaning', title: 'Cleaning', short: 'Cleaning', icon: Sparkles, phone: true },
-  { key: 'settings', path: 'settings', title: 'Settings', short: 'Settings', icon: Cog, phone: true },
+  { key: 'today', path: '', title: 'Today', short: 'Today', icon: Sun, phone: true, tone: 'text-primary' },
+  { key: 'meals', path: 'meals', title: 'Meal plan', short: 'Meals', icon: UtensilsCrossed, phone: true, also: 'recipes', tone: 'text-meal' },
+  { key: 'recipes', path: 'recipes', title: 'Recipes', short: 'Recipes', icon: BookOpen, phone: false, tone: 'text-recipe' },
+  { key: 'groceries', path: 'groceries', title: 'Grocery list', short: 'Groceries', icon: ShoppingBasket, phone: true, tone: 'text-grocery' },
+  { key: 'cleaning', path: 'cleaning', title: 'Cleaning', short: 'Cleaning', icon: Sparkles, phone: true, tone: 'text-clean' },
+  { key: 'settings', path: 'settings', title: 'Settings', short: 'Settings', icon: Cog, phone: true, tone: 'text-ink' },
 ];
 
 function NavItem({ page, compact }: { page: PageDef; compact?: boolean }) {
@@ -24,11 +24,11 @@ function NavItem({ page, compact }: { page: PageDef; compact?: boolean }) {
   return (
     <NavLink to={path(page.path)} end={page.path === ''}
       className={({ isActive }) => compact
-        ? `flex min-h-[52px] min-w-[58px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium ${isActive || alsoActive ? 'text-primary' : 'text-muted'}`
+        ? `flex min-h-[52px] min-w-[58px] flex-col items-center justify-center gap-1 rounded-xl px-1 text-[11px] font-medium ${isActive || alsoActive ? page.tone : 'text-muted'}`
         : `mx-3 flex min-h-tap items-center gap-3 rounded-full px-4 text-[15px] transition-colors ${isActive ? 'bg-soft font-medium text-ink' : 'text-muted hover:text-ink'}`}>
       {({ isActive }) => (
         <>
-          <Icon size={compact ? 22 : 18} strokeWidth={isActive || alsoActive ? 2.2 : 1.6} className={isActive || alsoActive ? 'text-primary' : ''} aria-hidden />
+          <Icon size={compact ? 22 : 18} strokeWidth={isActive || alsoActive ? 2.2 : 1.6} className={isActive || alsoActive ? page.tone : ''} aria-hidden />
           <span>{compact ? page.short : page.title}</span>
         </>
       )}

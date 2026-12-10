@@ -4,7 +4,7 @@ import { ArrowRight, Pause, Play, RotateCcw, ShoppingBasket, Timer } from 'lucid
 import { useDb, usePath } from '@/app/DbProvider';
 import { useChores, useDone, useGroceryChecks, useGroceryItems, useMeals, useRecipes, useSettings } from '@/hooks/useData';
 import { CheckButton, SLOT_LABEL, WhoPill } from '@/components/ui/Home';
-import { fifteen, isDue } from '@/lib/chores';
+import { fifteen, isDue, roomEmoji } from '@/lib/chores';
 import { buildGroceries } from '@/lib/grocery';
 import { niceDate, todayStr, weekOf, addDays } from '@/lib/format';
 import { useAccount } from '@/features/auth/account';
@@ -33,9 +33,9 @@ function FifteenTimer() {
   const mm = String(Math.floor(left / 60)).padStart(2, '0'), ss = String(left % 60).padStart(2, '0');
   return (
     <div className="flex items-center gap-2">
-      <span className={`num font-display text-3xl font-semibold ${left === 0 ? 'text-accent' : ''}`} role="timer" aria-live={left === 0 ? 'polite' : 'off'}>{left === 0 ? 'Done!' : `${mm}:${ss}`}</span>
+      <span className={`num font-display text-3xl font-semibold ${left === 0 ? 'text-good' : ''}`} role="timer" aria-live={left === 0 ? 'polite' : 'off'}>{left === 0 ? 'Done!' : `${mm}:${ss}`}</span>
       {left > 0 && (
-        <button type="button" className="btn-primary min-w-tap px-3" onClick={() => setRunning(!running)} aria-label={running ? 'Pause timer' : 'Start 15-minute timer'}>
+        <button type="button" className="btn min-w-tap bg-clean px-3 text-surface" onClick={() => setRunning(!running)} aria-label={running ? 'Pause timer' : 'Start 15-minute timer'}>
           {running ? <Pause size={18} aria-hidden /> : <Play size={18} aria-hidden />}
         </button>
       )}
@@ -92,10 +92,10 @@ export function TodayPage() {
       )}
 
       <div className="grid gap-5 lg:grid-cols-2">
-        <section className="card border-accent/30 bg-[rgb(var(--accent)/0.06)]">
+        <section className="card border-clean/25 bg-clean-soft">
           <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
             <div>
-              <p className="eyebrow flex items-center gap-1.5 text-accent"><Timer size={14} aria-hidden /> 15 minutes today</p>
+              <p className="eyebrow flex items-center gap-1.5 text-clean"><Timer size={14} aria-hidden /> 15 minutes today</p>
               <h2 className="mt-1 text-2xl">{open.length ? 'A quick reset' : 'Nothing left for today'}</h2>
             </div>
             {open.length > 0 && <FifteenTimer />}
@@ -103,7 +103,7 @@ export function TodayPage() {
           {open.length ? (
             <>
               <p className="mb-2 text-sm text-muted">Set the timer and do these. Stop when it rings: that still counts.</p>
-              <ul className="divide-y divide-line">
+              <ul className="divide-y divide-clean/15">
                 {quick.map((c) => (
                   <li key={c.id} className="flex items-center gap-3 py-2.5">
                     <CheckButton checked={doneIds.has(c.id)} onToggle={() => toggle(c)} label={`Done: ${c.title}`} />
@@ -116,9 +116,9 @@ export function TodayPage() {
           ) : <p className="text-muted">{due.length ? 'Everything due today is ticked off. Enjoy your evening.' : 'No cleaning tasks today.'} <Link to={path('cleaning')} className="text-primary underline underline-offset-4">See the schedule</Link></p>}
         </section>
 
-        <section className="card">
-          <div className="mb-3 flex items-baseline justify-between"><h2 className="text-2xl">Today's meals</h2><Link to={path('meals')} className="text-sm text-primary underline underline-offset-4">Meal plan</Link></div>
-          <ul className="divide-y divide-line">
+        <section className="card border-meal/20 bg-meal-soft/60">
+          <div className="mb-3 flex items-baseline justify-between"><h2 className="text-2xl">🍽️ Today's meals</h2><Link to={path('meals')} className="text-sm text-primary underline underline-offset-4">Meal plan</Link></div>
+          <ul className="divide-y divide-meal/15">
             {s.slots.map((slot) => {
               const m = meals.filter((x) => x.slot === slot);
               return (
@@ -129,8 +129,8 @@ export function TodayPage() {
               );
             })}
           </ul>
-          <Link to={path('groceries')} className="mt-4 flex items-center gap-3 rounded-2xl bg-soft px-4 py-3">
-            <ShoppingBasket size={20} className="text-primary" aria-hidden />
+          <Link to={path('groceries')} className="mt-4 flex items-center gap-3 rounded-2xl bg-surface px-4 py-3 shadow-sm">
+            <ShoppingBasket size={20} className="text-grocery" aria-hidden />
             <span className="flex-1">{toBuy ? <><strong className="font-semibold">{toBuy}</strong> {toBuy === 1 ? 'item' : 'items'} left on this week's list</> : 'Your grocery list is all ticked off'}</span>
             <ArrowRight size={18} aria-hidden />
           </Link>
@@ -138,11 +138,11 @@ export function TodayPage() {
       </div>
 
       <section className="card">
-        <div className="mb-2 flex items-baseline justify-between"><h2 className="text-2xl">Cleaning today</h2><Link to={path('cleaning')} className="text-sm text-primary underline underline-offset-4">All tasks</Link></div>
+        <div className="mb-2 flex items-baseline justify-between"><h2 className="text-2xl">🧽 Cleaning today</h2><Link to={path('cleaning')} className="text-sm text-primary underline underline-offset-4">All tasks</Link></div>
         {!due.length && <p className="text-muted">Nothing on the schedule today. <Link to={path('cleaning')} className="text-primary underline underline-offset-4">Add tasks</Link></p>}
         {rooms.map((room) => (
           <div key={room} className="mt-3">
-            <h3 className="mb-1 font-sans text-xs font-semibold uppercase tracking-wider text-muted">{room}</h3>
+            <h3 className="mb-1 font-sans text-xs font-semibold uppercase tracking-wider text-clean"><span aria-hidden>{roomEmoji(room)} </span>{room}</h3>
             <ul className="divide-y divide-line">
               {due.filter((c) => c.room === room).map((c) => {
                 const isDone = doneIds.has(c.id);

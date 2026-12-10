@@ -5,7 +5,7 @@ import { useChores, useDone, useSettings } from '@/hooks/useData';
 import { Empty, Field, PageHeader, Segmented, SheetFooter } from '@/components/ui/Controls';
 import { ConfirmSheet, Sheet } from '@/components/ui/Sheet';
 import { CheckButton, WhoPill } from '@/components/ui/Home';
-import { DEFAULT_ROOMS, WEEKDAYS, freqLabel, isDue } from '@/lib/chores';
+import { DEFAULT_ROOMS, WEEKDAYS, freqLabel, isDue, roomEmoji } from '@/lib/chores';
 import { addDays, niceDate, todayStr, weekDays, weekOf } from '@/lib/format';
 import { uid } from '@/db/schema';
 import type { Chore, ChoreDone, Freq } from '@/db/types';
@@ -35,7 +35,7 @@ export function CleaningPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Cleaning" title="Cleaning schedule">
+      <PageHeader eyebrow="🧽 Cleaning" title="Cleaning schedule" tone="text-clean">
         <button type="button" className="btn-primary" onClick={() => setEditing(blankChore())}><Plus size={18} aria-hidden /> Add task</button>
       </PageHeader>
 
@@ -69,7 +69,7 @@ export function CleaningPage() {
                   const on = d === day;
                   return (
                     <button key={d} type="button" role="tab" aria-selected={on} onClick={() => setDay(d)}
-                      className={`flex min-h-[64px] flex-col items-center justify-center rounded-2xl border text-sm ${on ? 'border-primary bg-primary text-on-primary' : 'border-line bg-surface'} ${d === today && !on ? 'border-primary/60' : ''}`}>
+                      className={`flex min-h-[64px] flex-col items-center justify-center rounded-2xl border text-sm ${on ? 'border-clean bg-clean text-surface' : 'border-line bg-surface'} ${d === today && !on ? 'border-clean/60' : ''}`}>
                       <span className="text-[11px] font-semibold uppercase">{niceDate(d, { weekday: 'short' })}</span>
                       <span className="num font-display text-lg font-semibold leading-tight">{niceDate(d, { day: 'numeric' })}</span>
                       <span className={`text-[11px] ${on ? '' : 'text-muted'}`}>{due.length ? (left ? `${left} left` : '✓') : '–'}</span>
@@ -88,7 +88,7 @@ export function CleaningPage() {
                 if (!list.length) return null;
                 return (
                   <section key={room} className="card p-4 sm:p-5">
-                    <h2 className="mb-1 text-xl">{room}</h2>
+                    <h2 className="mb-1 flex items-center gap-2 text-xl"><span className="grid h-8 w-8 place-items-center rounded-full bg-clean-soft text-base" aria-hidden>{roomEmoji(room)}</span>{room}</h2>
                     <ul className="divide-y divide-line">
                       {(['daily', 'weekly', 'monthly'] as Freq[]).flatMap((f) => list.filter((c) => c.freq === f)).map((c) => (
                         <li key={c.id}>
@@ -127,7 +127,7 @@ function DayList({ chores, day, isDone, onEdit }: { chores: Chore[]; day: string
       {!chores.length && <p className="text-muted">Nothing on the schedule this day.</p>}
       {rooms.map((room) => (
         <div key={room} className="mt-3">
-          <h3 className="mb-1 font-sans text-xs font-semibold uppercase tracking-wider text-muted">{room}</h3>
+          <h3 className="mb-1 font-sans text-xs font-semibold uppercase tracking-wider text-clean"><span aria-hidden>{roomEmoji(room)} </span>{room}</h3>
           <ul className="divide-y divide-line">
             {chores.filter((c) => c.room === room).map((c) => {
               const d = isDone(c, day);
@@ -163,7 +163,7 @@ function ChoreChart({ chores, done, days, people }: { chores: Chore[]; done: Cho
         <thead>
           <tr>
             <th className="text-left font-sans text-xs font-semibold uppercase tracking-wider text-muted">Who</th>
-            {days.map((d) => <th key={d} className={`font-sans text-xs font-semibold uppercase ${d === today ? 'text-primary' : 'text-muted'}`}>{niceDate(d, { weekday: 'short' })}</th>)}
+            {days.map((d) => <th key={d} className={`font-sans text-xs font-semibold uppercase ${d === today ? 'text-clean' : 'text-muted'}`}>{niceDate(d, { weekday: 'short' })}</th>)}
             <th className="font-sans text-xs font-semibold uppercase text-muted">Stars</th>
           </tr>
         </thead>
@@ -181,13 +181,13 @@ function ChoreChart({ chores, done, days, people }: { chores: Chore[]; done: Cho
                   const all = due.length > 0 && n === due.length;
                   if (all) stars++;
                   return (
-                    <td key={d} className={`h-11 rounded-xl ${all ? 'bg-primary text-on-primary' : n ? 'bg-soft' : due.length ? 'border border-line' : ''}`}
+                    <td key={d} className={`h-11 rounded-xl ${all ? 'bg-clean text-surface' : n ? 'bg-clean-soft' : due.length ? 'border border-line' : ''}`}
                       aria-label={due.length ? `${niceDate(d, { weekday: 'long' })}: ${n} of ${due.length} done` : `${niceDate(d, { weekday: 'long' })}: nothing due`}>
                       {all ? <Star size={16} className="mx-auto fill-current" aria-hidden /> : due.length ? <span className="num">{n}/{due.length}</span> : <span className="text-muted">·</span>}
                     </td>
                   );
                 })}
-                <td className="num font-display text-lg font-semibold text-accent">{stars ? `★ ${stars}` : '–'}</td>
+                <td className="num font-display text-lg font-semibold text-meal">{stars ? `★ ${stars}` : '–'}</td>
               </tr>
             );
           })}

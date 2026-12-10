@@ -49,7 +49,7 @@ export function MealsPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Meals" title="Meal plan">
+      <PageHeader eyebrow="🍽️ Meals" title="Meal plan" tone="text-meal">
         <WeekNav />
       </PageHeader>
       <div className="flex flex-wrap items-start justify-between gap-2">
@@ -64,11 +64,11 @@ export function MealsPage() {
         {weekDays(start).map((d) => {
           const isToday = d === today;
           return (
-            <section key={d} className={`card p-4 sm:p-4 ${isToday ? 'border-primary/50 ring-1 ring-primary/30' : ''}`} aria-label={niceDate(d, { weekday: 'long', month: 'long', day: 'numeric' })}>
+            <section key={d} className={`card p-4 sm:p-4 ${isToday ? 'border-meal/50 ring-1 ring-meal/30' : ''}`} aria-label={niceDate(d, { weekday: 'long', month: 'long', day: 'numeric' })}>
               <h2 className="mb-2 flex items-baseline gap-2 text-xl">
                 {niceDate(d, { weekday: 'long' })}
                 <span className="font-sans text-sm font-normal text-muted">{niceDate(d, { month: 'short', day: 'numeric' })}</span>
-                {isToday && <span className="ml-auto rounded-full bg-primary px-2 py-0.5 font-sans text-xs font-semibold text-on-primary">Today</span>}
+                {isToday && <span className="ml-auto rounded-full bg-meal px-2 py-0.5 font-sans text-xs font-semibold text-surface">Today</span>}
               </h2>
               <ul className="space-y-1">
                 {s.slots.map((slot) => {
@@ -79,12 +79,12 @@ export function MealsPage() {
                       <div className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 py-1">
                         {here.map((m) => (
                           <button key={m.id} type="button" onClick={() => setEditing({ meal: m, isNew: false })}
-                            className={`min-h-[36px] max-w-full truncate rounded-xl px-3 text-left text-sm ${m.recipeId ? 'bg-soft font-medium' : 'border border-dashed border-line italic text-muted'}`}>
+                            className={`min-h-[36px] max-w-full truncate rounded-xl px-3 text-left text-sm ${m.recipeId ? 'bg-meal-soft font-medium' : 'border border-dashed border-line italic text-muted'}`}>
                             {name(m)}{m.recipeId && recipes.find((r) => r.id === m.recipeId)?.servings !== m.servings && m.servings ? <span className="font-normal text-muted"> ×{m.servings}</span> : null}
                           </button>
                         ))}
                         <button type="button" onClick={() => add(d, slot)} aria-label={`Add ${SLOT_LABEL[slot].toLowerCase()} on ${niceDate(d, { weekday: 'long' })}`}
-                          className="grid min-h-[36px] min-w-[36px] place-items-center rounded-xl text-muted hover:bg-soft hover:text-primary">
+                          className="grid min-h-[36px] min-w-[36px] place-items-center rounded-xl text-muted hover:bg-meal-soft hover:text-meal">
                           <Plus size={18} aria-hidden />
                         </button>
                       </div>

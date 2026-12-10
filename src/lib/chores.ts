@@ -2,6 +2,10 @@ import type { Chore, DateStr } from '@/db/types';
 import { parseDate } from './format';
 
 export const DEFAULT_ROOMS = ['Kitchen', 'Bathroom', 'Bedroom', 'Living room', 'Laundry', 'Entry', 'Whole home'];
+const ROOM_EMOJI: Record<string, string> = {
+  kitchen: '🍳', bathroom: '🛁', bedroom: '🛏️', 'living room': '🛋️', laundry: '🧺', entry: '🚪', 'whole home': '🏠', garden: '🌿', outdoor: '🌿', office: '💻', 'kids room': '🧸', garage: '🚗',
+};
+export const roomEmoji = (room: string) => ROOM_EMOJI[room.trim().toLowerCase()] ?? '✨';
 export const WEEKDAYS = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'];
 
 /** Whether a chore is on the list for this date. */

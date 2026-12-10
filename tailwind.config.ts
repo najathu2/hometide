@@ -11,6 +11,8 @@ export default {
         bg: v('bg'), surface: v('surface'), ink: v('ink'), muted: v('muted'), line: v('line'),
         primary: v('primary'), 'on-primary': v('on-primary'), soft: v('soft'), accent: v('accent'),
         warn: v('warn'), 'warn-soft': v('warn-soft'), good: v('good'), 'good-soft': v('good-soft'),
+        meal: v('meal'), 'meal-soft': v('meal-soft'), grocery: v('grocery'), 'grocery-soft': v('grocery-soft'),
+        clean: v('clean'), 'clean-soft': v('clean-soft'), recipe: v('recipe'), 'recipe-soft': v('recipe-soft'),
       },
       fontFamily: {
         display: ['"Fraunces Variable"', 'Georgia', 'serif'],

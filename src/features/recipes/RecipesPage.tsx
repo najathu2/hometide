@@ -30,7 +30,7 @@ export function RecipesPage() {
 
   return (
     <div>
-      <PageHeader eyebrow="Meals" title="Recipes">
+      <PageHeader eyebrow="📖 Recipes" title="Recipe box" tone="text-recipe">
         <button type="button" className="btn-primary" onClick={() => setEditing(blankRecipe())}><Plus size={18} aria-hidden /> Add recipe</button>
       </PageHeader>
       <PlanTabs active="recipes" />
@@ -56,14 +56,14 @@ export function RecipesPage() {
           <ul className="grid gap-3 sm:grid-cols-2 lg:grid-cols-3">
             {list.map((r) => (
               <li key={r.id}>
-                <button type="button" onClick={() => setViewing(r)} className="card block h-full w-full p-4 text-left hover:border-primary/40 sm:p-4">
+                <button type="button" onClick={() => setViewing(r)} className="card block h-full w-full border-t-4 border-t-recipe/60 p-4 text-left hover:border-recipe/50 sm:p-4">
                   <span className="block font-display text-xl font-semibold leading-snug">{r.name}</span>
                   <span className="mt-1 flex flex-wrap gap-x-3 text-sm text-muted">
                     {r.minutes > 0 && <span className="inline-flex items-center gap-1"><Clock size={14} aria-hidden /> {r.minutes} min</span>}
                     <span className="inline-flex items-center gap-1"><Users size={14} aria-hidden /> {r.servings}</span>
                     <span>{r.ingredients.split('\n').filter((l) => l.trim()).length} ingredients</span>
                   </span>
-                  {r.tags.length > 0 && <span className="mt-2 flex flex-wrap gap-1">{r.tags.map((t) => <span key={t} className="rounded-full bg-soft px-2 py-0.5 text-xs text-primary">{t}</span>)}</span>}
+                  {r.tags.length > 0 && <span className="mt-2 flex flex-wrap gap-1">{r.tags.map((t) => <span key={t} className="rounded-full bg-recipe-soft px-2 py-0.5 text-xs font-medium text-recipe">{t}</span>)}</span>}
                 </button>
               </li>
             ))}

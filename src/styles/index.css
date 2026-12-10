@@ -7,37 +7,47 @@
 
 /* Warm linen, sage green and terracotta: a calm, lived-in home. */
 :root {
-  --bg: 248 245 239;
+  --bg: 251 246 238;          /* warm cream */
   --surface: 255 255 255;
-  --ink: 38 46 40;
-  --muted: 112 120 110;
-  --line: 228 223 212;
-  --primary: 74 110 84;       /* sage #4A6E54 */
+  --ink: 51 40 33;            /* warm brown-black */
+  --muted: 125 110 98;
+  --line: 239 227 211;
+  --primary: 191 84 38;       /* terracotta orange #BF5426 */
   --on-primary: 255 255 255;
-  --soft: 236 241 232;
-  --accent: 196 112 76;       /* terracotta #C4704C */
-  --warn: 168 72 54;
-  --warn-soft: 251 236 230;
-  --good: 74 110 84;
-  --good-soft: 228 238 226;
+  --soft: 253 236 222;        /* peach */
+  --accent: 74 110 84;        /* sage */
+  --warn: 168 60 40;
+  --warn-soft: 251 232 226;
+  --good: 74 110 84;          /* sage: done, ticked */
+  --good-soft: 230 239 228;
+  /* one colour per part of the home */
+  --meal: 191 84 38;   --meal-soft: 253 236 222;
+  --grocery: 74 110 84; --grocery-soft: 230 239 228;
+  --clean: 53 111 150; --clean-soft: 226 238 247;
+  --recipe: 154 107 16; --recipe-soft: 251 240 214;
   color-scheme: light;
 }
 .dark {
-  --bg: 22 26 23;
-  --surface: 30 35 31;
-  --ink: 234 236 228;
-  --muted: 160 168 156;
-  --line: 54 62 55;
-  --primary: 140 186 150;
-  --on-primary: 18 30 21;
-  --soft: 40 50 42;
-  --accent: 226 150 116;
+  --bg: 30 24 20;
+  --surface: 40 33 28;
+  --ink: 242 234 224;
+  --muted: 178 164 150;
+  --line: 66 56 48;
+  --primary: 240 146 98;
+  --on-primary: 40 20 10;
+  --soft: 66 44 32;
+  --accent: 150 196 160;
   --warn: 236 150 130;
-  --warn-soft: 66 40 32;
-  --good: 140 186 150;
-  --good-soft: 36 52 40;
+  --warn-soft: 70 38 30;
+  --good: 150 196 160;
+  --good-soft: 38 54 42;
+  --meal: 240 146 98;   --meal-soft: 66 44 32;
+  --grocery: 150 196 160; --grocery-soft: 38 54 42;
+  --clean: 132 184 222; --clean-soft: 32 48 62;
+  --recipe: 226 184 96; --recipe-soft: 62 50 28;
   color-scheme: dark;
 }
+
 @layer base {
   html { -webkit-text-size-adjust: 100%; }
   body { @apply bg-bg text-ink font-sans antialiased; min-height: 100dvh; }
@@ -50,9 +60,9 @@
 }
 
 @layer components {
-  .card { @apply bg-surface rounded-card border border-line p-5 sm:p-6; box-shadow: 0 1px 2px rgb(40 50 40 / 0.04), 0 8px 24px rgb(40 50 40 / 0.05); }
+  .card { @apply bg-surface rounded-card border border-line p-5 sm:p-6; box-shadow: 0 1px 2px rgb(90 50 20 / 0.04), 0 8px 24px rgb(90 50 20 / 0.06); }
   .btn { @apply inline-flex items-center justify-center gap-2 rounded-full px-5 min-h-tap text-[15px] font-medium transition-colors disabled:opacity-40; }
-  .btn-primary { @apply btn bg-primary text-on-primary hover:brightness-105; box-shadow: 0 4px 14px rgb(74 110 84 / 0.25); }
+  .btn-primary { @apply btn bg-primary text-on-primary hover:brightness-105; box-shadow: 0 4px 14px rgb(191 84 38 / 0.28); }
   .btn-soft { @apply btn border border-primary/40 bg-surface text-ink hover:bg-soft; }
   .btn-ghost { @apply btn text-ink hover:bg-soft; }
   .btn-danger { @apply btn border border-warn/40 text-warn hover:bg-warn-soft; }
@@ -61,8 +71,8 @@
   .label { @apply block text-[12px] font-semibold uppercase tracking-[0.1em] text-muted mb-1.5; }
   .chip { @apply inline-flex items-center gap-1.5 rounded-full px-3.5 min-h-[38px] text-sm border border-line bg-surface whitespace-nowrap; }
   .eyebrow { @apply text-[11px] font-semibold uppercase tracking-[0.16em] text-muted; }
-  .check { @apply grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-primary/50 text-on-primary transition-colors; }
-  .check[aria-checked='true'] { @apply border-primary bg-primary; }
+  .check { @apply grid h-7 w-7 shrink-0 place-items-center rounded-full border-2 border-good/50 text-surface transition-colors; }
+  .check[aria-checked='true'] { @apply border-good bg-good; }
 }
 
 @media print {
