@@ -1,4 +1,3 @@
-import { SyncBadge } from '@/app/AppShell';
 import { useEffect, useState, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Copy, Download, LogOut, RefreshCw, Share2, UserMinus } from 'lucide-react';
@@ -165,7 +164,7 @@ export function SettingsPage() {
   const { isDemo } = useDbCtx();
   return (
     <div>
-      <PageHeader eyebrow="Settings" title="Settings & sharing"><span className="lg:hidden"><SyncBadge /></span></PageHeader>
+      <PageHeader eyebrow="Settings" title="Settings & sharing" />
       <div className="space-y-5">
         <Sharing />
         <HomeDetails />
