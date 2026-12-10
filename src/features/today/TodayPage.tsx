@@ -80,7 +80,7 @@ export function TodayPage() {
     <div className="space-y-5">
       <header>
         <p className="eyebrow mb-1">{niceDate(today, { weekday: 'long', month: 'long', day: 'numeric' })}</p>
-        <h1 className="text-4xl leading-tight sm:text-5xl">{greeting()}{s.people[0] ? `, ${s.people[0]}` : ''}</h1>
+        <h1 className="text-[26px] leading-tight sm:text-4xl">{greeting()}{s.people[0] ? `, ${s.people[0]}` : ''}</h1>
         {due.length > 0 && <p className="mt-1 text-muted">{open.length ? `${open.length} of ${due.length} cleaning tasks left today.` : 'All of today\'s cleaning is done. Nice work.'}</p>}
       </header>
 

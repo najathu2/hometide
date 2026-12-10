@@ -43,7 +43,7 @@ export function PageHeader({ eyebrow, title, children, tone = 'text-muted' }: { 
     <header className="mb-6 flex flex-wrap items-end justify-between gap-3">
       <div>
         {eyebrow && <p className={`eyebrow mb-1 ${tone}`}>{eyebrow}</p>}
-        <h1 className="text-4xl font-medium leading-tight sm:text-5xl">{title}</h1>
+        <h1 className="text-3xl font-medium leading-tight sm:text-5xl">{title}</h1>
       </div>
       {children && <div className="no-print flex flex-wrap gap-2">{children}</div>}
     </header>
