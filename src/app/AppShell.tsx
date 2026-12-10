@@ -70,7 +70,7 @@ export function AppShell({ children, banner }: { children: ReactNode; banner?: R
 
       <div className="relative z-10 min-w-0 flex-1">
         <div className="no-print flex items-center justify-between border-b border-line px-5 pb-3 pt-[max(0.9rem,env(safe-area-inset-top))] lg:hidden">
-          <Logo size={28} />
+          <Logo size={32} withName={false} />
           <SyncBadge />
         </div>
         <main id="main" className="mx-auto w-full max-w-5xl px-4 pb-32 pt-6 sm:px-8 lg:pb-16 lg:pt-12">
