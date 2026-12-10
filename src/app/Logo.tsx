@@ -8,7 +8,7 @@ export function Logo({ size = 34, withName = true }: { size?: number; withName?:
         <path d="M19 28 V46 a3 3 0 0 0 3 3 H42 a3 3 0 0 0 3 -3 V28" fill="none" className="stroke-bg" strokeWidth="4.2" strokeLinejoin="round" />
         <path d="M32 44 c-5-3.4-8-6.2-8-9.4 a4.2 4.2 0 0 1 8-1.9 a4.2 4.2 0 0 1 8 1.9 c0 3.2-3 6-8 9.4z" className="fill-accent" />
       </svg>
-      {withName && <span className="font-display text-[26px] font-semibold leading-none tracking-tight text-ink">Nestwell</span>}
+      {withName && <span className="font-display text-[26px] font-semibold leading-none tracking-tight text-ink">Hometide</span>}
     </span>
   );
 }

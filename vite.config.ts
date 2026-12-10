@@ -17,8 +17,8 @@ export default defineConfig({
       registerType: 'prompt',
       includeAssets: ['icons/*.png', 'favicon.svg'],
       manifest: {
-        name: 'Nestwell — home planner',
-        short_name: 'Nestwell',
+        name: 'Hometide — home planner',
+        short_name: 'Hometide',
         description: 'Meal plan, grocery list and cleaning schedule for your home, shared by the family.',
         theme_color: '#F8F5EF',
         background_color: '#F8F5EF',

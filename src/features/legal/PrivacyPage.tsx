@@ -5,9 +5,9 @@ export default function PrivacyPage() {
   return (
     <main className="min-h-dvh bg-bg px-5 py-10">
       <article className="mx-auto max-w-2xl space-y-4">
-        <Link to="/" aria-label="Nestwell home"><Logo /></Link>
+        <Link to="/" aria-label="Hometide home"><Logo /></Link>
         <h1 className="text-4xl">Privacy</h1>
-        <p>Nestwell is a home planner for households: meals, groceries and cleaning. Here is what happens to your information.</p>
+        <p>Hometide is a home planner for households: meals, groceries and cleaning. Here is what happens to your information.</p>
         <h2 className="text-2xl">What we store</h2>
         <p>Your email address and a hashed password, so you can sign in. What you fill in (recipes, meal plans, grocery lists and cleaning tasks) is stored on your device and in your shared home planner, so the people you invite see the same plan.</p>
         <h2 className="text-2xl">Who can see it</h2>

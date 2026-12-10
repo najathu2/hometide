@@ -8,12 +8,12 @@ import { Logo } from '@/app/Logo';
 import { Loading } from '@/app/DbProvider';
 import { AccountContext, type Account, type Member } from './account';
 
-const SIGNED_IN_KEY = 'nestwell-signed-in';
-const WEDDING_KEY = 'nestwell-home';
-const PENDING_JOIN_KEY = 'nestwell-pending-join';
+const SIGNED_IN_KEY = 'hometide-signed-in';
+const WEDDING_KEY = 'hometide-home';
+const PENDING_JOIN_KEY = 'hometide-pending-join';
 const MIN_PASSWORD = 8;
 /** This app's product in the shared account service: its own purchase codes and its own plan. */
-const PRODUCT = 'nestwell';
+const PRODUCT = 'hometide';
 const EMAIL_SHAPE = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
 /** Phone keyboards can slip in spaces or invisible marks that make a correct address fail. */
@@ -150,15 +150,15 @@ function JoinScreen({ email, error, signOut, onJoined }: { email: string; error:
     } else {
       const { error: err } = await supabase().rpc('redeem_code', { code: c });
       setBusy(false);
-      if (err) setMsg('That code didn\'t work. Check it against your Nestwell PDF, or use an invite link from your household.');
+      if (err) setMsg('That code didn\'t work. Check it against your Hometide PDF, or use an invite link from your household.');
       else onJoined();
     }
   }
   return (
-    <AuthFrame title="Add Nestwell to your account" subtitle={`You're signed in as ${email}. Enter your Nestwell access code, or an invite code from your household.`}>
+    <AuthFrame title="Add Hometide to your account" subtitle={`You're signed in as ${email}. Enter your Hometide access code, or an invite code from your household.`}>
       <form onSubmit={submit}>
         <label htmlFor="join-code" className="label">Access code or invite code</label>
-        <input id="join-code" className="input mb-4 font-mono uppercase" placeholder="NEST-XXXX-XXXX" value={code} onChange={(e) => setCode(e.target.value)} autoCapitalize="characters" spellCheck={false} />
+        <input id="join-code" className="input mb-4 font-mono uppercase" placeholder="HOME-XXXX-XXXX" value={code} onChange={(e) => setCode(e.target.value)} autoCapitalize="characters" spellCheck={false} />
         {msg && <p role="alert" className="mb-4 rounded-2xl bg-soft p-3 text-sm">{msg}</p>}
         <button type="submit" className="btn-primary w-full" disabled={busy}>{busy && <Loader2 size={18} className="animate-spin" />} Continue</button>
       </form>
@@ -173,7 +173,7 @@ function friendly(error: AuthError | Error): string {
   if (msg.includes('invite_code_invalid')) return 'That invite link or code didn\'t work. Ask them to send a new one from Settings.';
   if (msg.includes('access_code_invalid') || msg.includes('database error')) return 'That code didn\'t work. Check it against your purchase PDF, or message the shop for help.';
   if (code === 'invalid_credentials' || msg.includes('invalid login')) return 'That email and password don\'t match. Try again, or reset your password.';
-  if (code === 'user_already_exists' || msg.includes('already registered')) return 'There\'s already an account with that email (maybe from another of our apps). Sign in, then enter your Nestwell code.';
+  if (code === 'user_already_exists' || msg.includes('already registered')) return 'There\'s already an account with that email (maybe from another of our apps). Sign in, then enter your Hometide code.';
   if (code === 'weak_password' || msg.includes('password should')) return `Please choose a stronger password (at least ${MIN_PASSWORD} characters).`;
   if (code === 'email_address_invalid') return 'Please check your email address.';
   if (code.includes('rate_limit') || msg.includes('rate limit') || msg.includes('too many')) return 'Too many tries for now. Wait a minute, then try again.';
@@ -198,7 +198,7 @@ function AuthScreen() {
 
   const titles: Record<Mode, [string, string]> = {
     signin: ['Welcome back', 'Sign in to open your home planner.'],
-    signup: isInvite ? ['Join your household\'s planner', 'Create your login. You\'ll see the same meals, groceries and chores, and edit them together.'] : ['Create your account', 'Use the access code from your Nestwell PDF.'],
+    signup: isInvite ? ['Join your household\'s planner', 'Create your login. You\'ll see the same meals, groceries and chores, and edit them together.'] : ['Create your account', 'Use the access code from your Hometide PDF.'],
     forgot: ['Reset your password', 'We\'ll email you a link to choose a new one.'],
   };
 
@@ -228,7 +228,7 @@ function AuthScreen() {
           // (from this app or from Vowday): no email is sent, so send them to Sign in instead.
           setMode('signin');
           setPassword('');
-          setError('You already have an account with this email. Sign in with your password, then enter your Nestwell code.');
+          setError('You already have an account with this email. Sign in with your password, then enter your Hometide code.');
         }
       } else {
         const { error: err } = await auth.resetPasswordForEmail(addr, { redirectTo: redirect });
@@ -267,7 +267,7 @@ function AuthScreen() {
           <div className="mb-4">
             <label htmlFor="auth-code" className="label">{isInvite ? 'Invite code' : 'Access code'}</label>
             <input id="auth-code" className="input font-mono uppercase tracking-wider" autoComplete="off" autoCapitalize="characters" spellCheck={false}
-              placeholder="NEST-XXXX-XXXX" aria-describedby="auth-code-hint" value={code} onChange={(e) => setCode(e.target.value)} />
+              placeholder="HOME-XXXX-XXXX" aria-describedby="auth-code-hint" value={code} onChange={(e) => setCode(e.target.value)} />
             <p id="auth-code-hint" className="mt-1 text-xs text-muted">{isInvite ? 'From the invite link you were sent.' : 'It\'s in the PDF from your purchase. Joining someone\'s home? Use their invite link instead.'}</p>
           </div>
         )}

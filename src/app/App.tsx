@@ -57,7 +57,7 @@ function SharedPlanner() {
   const cloud = useMemo(() => supabaseCloud(account.weddingId), [account.weddingId]);
   const load = useMemo<DbPrepare>(() => (db) => loadAccount(db, cloud), [cloud]);
   return (
-    <DbProvider name={`nestwell-${account.weddingId}-${account.userId}`} load={load}>
+    <DbProvider name={`hometide-${account.weddingId}-${account.userId}`} load={load}>
       <SyncProvider cloud={cloud}><FirstRun><Shell /></FirstRun></SyncProvider>
     </DbProvider>
   );

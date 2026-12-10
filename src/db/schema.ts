@@ -35,6 +35,6 @@ export class HomeDB extends Dexie {
 /** Kept so shared modules read the same. */
 export type VowDB = HomeDB;
 
-export const DEMO_DB_NAME = 'nestwell-demo';
+export const DEMO_DB_NAME = 'hometide-demo';
 export const createDb = (name: string, opts: { sync: boolean }) => new HomeDB(name, opts.sync);
 export const uid = () => (crypto.randomUUID ? crypto.randomUUID() : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 10)}`);

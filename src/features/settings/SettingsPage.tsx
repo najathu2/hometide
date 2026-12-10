@@ -64,7 +64,7 @@ function Backup() {
   async function save() {
     const data: Record<string, unknown[]> = {};
     for (const t of SYNCED_TABLES) data[t] = await db.table(t).toArray();
-    download(`nestwell-backup-${todayStr()}.json`, JSON.stringify({ app: 'nestwell', version: 1, exportedAt: new Date().toISOString(), data }, null, 1), 'application/json');
+    download(`hometide-backup-${todayStr()}.json`, JSON.stringify({ app: 'hometide', version: 1, exportedAt: new Date().toISOString(), data }, null, 1), 'application/json');
   }
   return (
     <Section title="Backup" desc="Download everything (recipes, meal plans, lists and chores) as a file you keep.">
@@ -112,7 +112,7 @@ function Sharing() {
         <div className="mt-3 flex flex-wrap gap-2">
           <button type="button" className="btn-primary px-4" onClick={() => copy(link, 'Invite link')}><Copy size={16} aria-hidden /> Copy link</button>
           {'share' in navigator && (
-            <button type="button" className="btn-soft bg-surface px-4" onClick={() => navigator.share({ title: 'Join our home planner', text: `Join our home planner on Nestwell. Your invite code: ${account.inviteCode}`, url: link }).catch(() => {})}>
+            <button type="button" className="btn-soft bg-surface px-4" onClick={() => navigator.share({ title: 'Join our home planner', text: `Join our home planner on Hometide. Your invite code: ${account.inviteCode}`, url: link }).catch(() => {})}>
               <Share2 size={16} aria-hidden /> Share
             </button>
           )}
@@ -146,9 +146,9 @@ function Sharing() {
 }
 
 function Appearance() {
-  const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>(() => (store.get('nestwell-theme') as 'light' | 'dark') || 'auto');
+  const [theme, setTheme] = useState<'auto' | 'light' | 'dark'>(() => (store.get('hometide-theme') as 'light' | 'dark') || 'auto');
   useEffect(() => {
-    if (theme === 'auto') store.remove('nestwell-theme'); else store.set('nestwell-theme', theme);
+    if (theme === 'auto') store.remove('hometide-theme'); else store.set('hometide-theme', theme);
     const dark = theme === 'dark' || (theme === 'auto' && matchMedia('(prefers-color-scheme: dark)').matches);
     document.documentElement.classList.toggle('dark', dark);
   }, [theme]);
@@ -178,7 +178,7 @@ export function SettingsPage() {
         )}
         <p className="text-center text-sm text-muted">
           {isDemo && <><Link to="/" className="font-medium text-primary underline underline-offset-4">Sign in to your own planner</Link> · </>}
-          <Link to="/privacy" className="underline underline-offset-4">Privacy</Link> · Nestwell v1.0
+          <Link to="/privacy" className="underline underline-offset-4">Privacy</Link> · Hometide v1.0
         </p>
       </div>
     </div>

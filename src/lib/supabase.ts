@@ -8,7 +8,7 @@ let client: SupabaseClient | undefined;
 
 export function supabase(): SupabaseClient {
   client ??= createClient(URL, KEY, {
-    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'nestwell-auth' },
+    auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, storageKey: 'hometide-auth' },
   });
   return client;
 }
